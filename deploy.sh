@@ -8,5 +8,5 @@ HOST="${LTA_WEB_HOST:-ec2-user@18.116.129.193}"
 SRC="$(cd "$(dirname "$0")" && pwd)/"
 
 rsync -rlt --delete --chmod=D2750,F640 --chown=:caddy \
-    --exclude .git --exclude CNAME --exclude deploy.sh \
+    --exclude .git --exclude deploy.sh \
     "$SRC" "$HOST:/srv/www/ltaeng.com/"
