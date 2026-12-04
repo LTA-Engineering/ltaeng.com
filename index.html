@@ -94,6 +94,52 @@
   @media (prefers-reduced-motion: reduce) {
     .status::before { animation: none; }
   }
+  .contact { margin-top: 2.5rem; }
+  .contact summary {
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+  .contact summary::-webkit-details-marker { display: none; }
+  .contact summary:hover, .contact[open] summary { background: var(--accent); color: var(--bg); }
+  .contact form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .contact label {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .contact input, .contact textarea {
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--fg);
+    font: inherit;
+    font-size: 1rem;
+  }
+  .contact input:focus, .contact textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .contact textarea { min-height: 8rem; resize: vertical; }
+  .contact button {
+    justify-self: start;
+    padding: 0.7rem 1.6rem;
+    border: 0;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 </style>
 </head>
 <body>
@@ -108,6 +154,18 @@
   <h1>Coming soon.</h1>
   <p>Vehicle architecture and the tooling to design, build and run it.</p>
   <div class="status">Site under construction</div>
+  <details class="contact" id="contact">
+    <summary>Contact us</summary>
+    <form method="post" action="/contact">
+      <label>Name<input name="name" required maxlength="200" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Message<textarea name="message" required maxlength="5000"></textarea></label>
+      <div class="hp" aria-hidden="true">
+        <label>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+      <button type="submit">Send</button>
+    </form>
+  </details>
 </main>
 </body>
 </html>
